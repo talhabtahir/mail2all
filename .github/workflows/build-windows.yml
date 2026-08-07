@@ -11,6 +11,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Show workspace files (Windows)
+        shell: cmd
+        run: |
+          echo Current dir: %CD%
+          echo Listing root:
+          dir /a
 
       - name: Set up Python
         uses: actions/setup-python@v4
