@@ -21,6 +21,19 @@ jobs:
           echo Listing root:
           dir /a
 
+      - name: Show git info & full listing (Windows)
+        shell: cmd
+        run: |
+          echo Current dir: %CD%
+          echo --- Git branch ---
+          git branch --show-current || echo "(git branch not available)"
+          echo --- Git status (porcelain) ---
+          git status --porcelain || echo "(git status not available)"
+          echo --- Latest commit and files ---
+          git log -1 --name-only || echo "(git log not available)"
+          echo --- Recursive file listing ---
+          dir /s /b || echo "(dir failed)"
+
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
