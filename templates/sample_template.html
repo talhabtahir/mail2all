@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample Mail Merge Template</title>
+    <style>
+      body { font-family: Arial, sans-serif; color: #222; }
+      .signature { margin-top: 20px; color: #555; }
+    </style>
+  </head>
+  <body>
+    <p>Hi {{first_name}} {{last_name}},</p>
+
+    <p>We're reaching out from {{company}} about your recent inquiry. Below is a short summary:</p>
+
+    <p><strong>Account:</strong> {{account_id}}<br/>
+    <strong>Plan:</strong> {{plan}}</p>
+
+    <p>Please find the attached documents and let us know if you have any questions.</p>
+
+    <div class="signature">
+      Best regards,<br/>
+      The {{company}} Team
+    </div>
+  </body>
+</html>
